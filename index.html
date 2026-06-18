@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bempikibart | Q32 Bio Inc.</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#0B2545;--navy-mid:#153A6A;--navy-light:#1E5799;
+    --teal:#0E7C6A;--teal-light:#12A88E;--teal-pale:#E0F5F1;
+    --lime:#6DBF4A;--lime-pale:#EEF7E8;
+    --white:#FFFFFF;--off-white:#F7F9FC;--border:#D4E0EE;
+    --text:#1A2B3C;--muted:#4A6580;--light-text:#7A92A8;
+    --radius:10px;--radius-lg:16px;--shadow:0 2px 16px rgba(11,37,69,.10);
+    --transition:0.22s cubic-bezier(.4,0,.2,1);
+  }
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+  /* ── HEADER ── */
+  #site-header{
+    position:sticky;top:0;z-index:100;
+    background:var(--white);border-bottom:1.5px solid var(--border);
+    box-shadow:0 1px 8px rgba(11,37,69,.07);
+  }
+  .header-inner{
+    max-width:1140px;margin:0 auto;padding:0 1.5rem;
+    display:flex;align-items:center;justify-content:space-between;height:64px;
+  }
+  .logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+  .logo-mark{
+    width:38px;height:38px;border-radius:8px;
+    background:var(--navy);display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:var(--white);font-size:.9rem;letter-spacing:.5px;flex-shrink:0;
+  }
+  .logo-text{display:flex;flex-direction:column;line-height:1.15}
+  .logo-text span:first-child{font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+  .logo-text span:last-child{font-size:1.05rem;font-weight:700;color:var(--navy)}
+  nav{display:flex;align-items:center;gap:.1rem}
+  nav a{
+    padding:.45rem .75rem;border-radius:6px;font-size:.875rem;font-weight:500;
+    color:var(--muted);transition:color var(--transition),background var(--transition);
+    white-space:nowrap;
+  }
+  nav a:hover{color:var(--navy);background:var(--off-white);text-decoration:none}
+  nav a.active{color:var(--teal);background:var(--teal-pale)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.55rem 1.1rem;border-radius:var(--radius);font-weight:600;font-size:.875rem;
+    cursor:pointer;border:none;transition:all var(--transition);text-decoration:none;
+  }
+  .btn-primary{background:var(--teal);color:var(--white)}
+  .btn-primary:hover{background:var(--teal-light);text-decoration:none;color:var(--white)}
+  .btn-outline{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+  .btn-outline:hover{background:var(--teal-pale);text-decoration:none}
+  .btn-navy{background:var(--navy);color:var(--white)}
+  .btn-navy:hover{background:var(--navy-mid);text-decoration:none;color:var(--white)}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:.25rem;color:var(--navy)}
+
+  /* ── HERO ── */
+  #hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 55%,var(--teal) 100%);
+    color:var(--white);padding:5rem 1.5rem 4rem;
+    position:relative;overflow:hidden;
+  }
+  #hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 70% 60% at 80% 40%,rgba(14,124,106,.35),transparent);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(109,191,74,.18);border:1px solid rgba(109,191,74,.4);
+    color:#A6E07F;border-radius:99px;padding:.3rem .85rem;font-size:.78rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+    margin-bottom:1.2rem;
+  }
+  .hero-badge span.dot{width:7px;height:7px;border-radius:50%;background:#6DBF4A;display:inline-block}
+  #hero h1{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.18;margin-bottom:1rem;color:var(--white)}
+  #hero h1 em{font-style:normal;color:#8DE8D0}
+  #hero .lead{font-size:1.05rem;color:rgba(255,255,255,.8);margin-bottom:2rem;max-width:480px}
+  .hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap}
+  .hero-stats{
+    background:rgba(255,255,255,.08);backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-lg);
+    padding:1.75rem;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;
+  }
+  .hstat{border-left:3px solid var(--lime);padding-left:.85rem}
+  .hstat .val{font-size:1.75rem;font-weight:800;color:var(--white);line-height:1}
+  .hstat .lbl{font-size:.78rem;color:rgba(255,255,255,.65);margin-top:.2rem;line-height:1.35}
+  .disclaimer-badge{
+    margin-top:1rem;font-size:.72rem;color:rgba(255,255,255,.5);
+    display:flex;align-items:center;gap:.35rem;
+  }
+
+  /* ── SECTIONS GENERAL ── */
+  section{padding:4.5rem 1.5rem}
+  .container{max-width:1140px;margin:0 auto}
+  .section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);margin-bottom:.6rem}
+  .section-title{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--navy);line-height:1.25;margin-bottom:.85rem}
+  .section-sub{font-size:1rem;color:var(--muted);max-width:680px;line-height:1.7}
+  .divider{width:56px;height:4px;background:linear-gradient(90deg,var(--teal),var(--lime));border-radius:2px;margin:1rem 0 1.5rem}
+
+  /* WHAT IS AA */
+  #about{background:var(--off-white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2.5rem}
+  .fact-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .fact-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;transition:box-shadow var(--transition)}
+  .fact-card:hover{box-shadow:var(--shadow)}
+  .fact-card .icon{font-size:1.75rem;margin-bottom:.6rem}
+  .fact-card h4{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+  .fact-card p{font-size:.83rem;color:var(--muted);line-height:1.55}
+  .severity-bar{margin-top:2rem}
+  .severity-bar h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:.7rem}
+  .sbar-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#FFE066 0%,#FF9F3A 45%,#E8355A 100%);position:relative;margin-bottom:.4rem}
+  .sbar-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-weight:500}
+
+  /* HOW IT WORKS */
+  #mechanism{background:var(--navy)}
+  #mechanism .section-label{color:#8DE8D0}
+  #mechanism .section-title{color:var(--white)}
+  #mechanism .section-sub{color:rgba(255,255,255,.7)}
+  .mech-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;margin-top:2.5rem}
+  .pathway-diagram{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);padding:2rem;display:flex;flex-direction:column;gap:1rem}
+  .path-step{display:flex;align-items:flex-start;gap:.9rem}
+  .step-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+  .step-icon.bad{background:rgba(232,53,90,.15);color:#F78DA7}
+  .step-icon.good{background:rgba(109,191,74,.15);color:#A6E07F}
+  .path-step h4{font-size:.9rem;font-weight:700;margin-bottom:.2rem;color:var(--white)}
+  .path-step p{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.55}
+  .path-arrow{text-align:center;color:rgba(255,255,255,.25);font-size:.9rem;line-height:1}
+  .vs-table{display:flex;flex-direction:column;gap:.75rem}
+  .vs-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;font-size:.82rem}
+  .vs-header{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.5rem}
+  .vs-cell{padding:.5rem .6rem;border-radius:6px;line-height:1.4}
+  .vs-cell.topic{color:rgba(255,255,255,.6);padding-left:0}
+  .vs-cell.jak{background:rgba(255,159,58,.1);color:#FFCE7A}
+  .vs-cell.bemp{background:rgba(109,191,74,.1);color:#A6E07F;font-weight:600}
+
+  /* TRIAL */
+  #trial{background:var(--white)}
+  .trial-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+  .trial-card{background:var(--off-white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem}
+  .trial-card .tc-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin-bottom:.4rem}
+  .trial-card h3{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:.4rem}
+  .trial-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+  .timeline-strip{display:flex;margin-top:2.5rem;border-radius:var(--radius);overflow:hidden;border:1.5px solid var(--border)}
+  .tl-phase{flex:1;padding:1.1rem .9rem;border-right:1.5px solid var(--border);transition:background var(--transition)}
+  .tl-phase:last-child{border-right:none}
+  .tl-phase:hover{background:var(--teal-pale)}
+  .tl-phase .ph-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--light-text);margin-bottom:.25rem}
+  .tl-phase .ph-weeks{font-size:1.05rem;font-weight:800;color:var(--navy)}
+  .tl-phase .ph-desc{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+  .tl-phase.active-phase{background:var(--navy);border-color:var(--navy)}
+  .tl-phase.active-phase .ph-label{color:rgba(255,255,255,.6)}
+  .tl-phase.active-phase .ph-weeks{color:var(--white)}
+  .tl-phase.active-phase .ph-desc{color:rgba(255,255,255,.6)}
+  .eligibility-banner{
+    margin-top:2rem;background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);
+    border-radius:var(--radius-lg);padding:2rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  }
+  .eligibility-banner h3{color:var(--white);font-size:1.2rem;font-weight:700;margin-bottom:.35rem}
+  .eligibility-banner p{color:rgba(255,255,255,.75);font-size:.88rem}
+  .eligibility-banner a.btn{background:var(--lime);color:var(--navy);font-weight:700}
+  .eligibility-banner a.btn:hover{background:#85D45E;text-decoration:none}
+
+  /* QUESTIONNAIRE */
+  #questionnaire{background:var(--teal-pale)}
+  .quiz-wrap{max-width:700px;margin:2rem auto 0;background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow)}
+  .q-progress{height:6px;background:var(--border);border-radius:3px;margin-bottom:1.5rem;overflow:hidden}
+  .q-progress-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--lime));border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+  .q-step{display:none}
+  .q-step.visible{display:block}
+  .q-num{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin-bottom:.4rem}
+  .q-text{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:1.25rem;line-height:1.4}
+  .q-options{display:flex;flex-direction:column;gap:.6rem}
+  .q-opt{
+    display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;
+    border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;
+    transition:all var(--transition);font-size:.9rem;color:var(--text);background:var(--white);
+    text-align:left;width:100%;
+  }
+  .q-opt:hover{border-color:var(--teal);background:var(--teal-pale)}
+  .q-opt.selected{border-color:var(--teal);background:var(--teal-pale);color:var(--navy);font-weight:600}
+  .q-opt .radio-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+  .q-opt.selected .radio-dot{border-color:var(--teal);background:var(--teal)}
+  .q-opt.selected .radio-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--white)}
+  .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)}
+  .q-nav button{cursor:pointer}
+  #q-result{display:none;text-align:center;padding:.5rem 0}
+  .result-icon{font-size:3rem;margin-bottom:.75rem}
+  .result-title{font-size:1.3rem;font-weight:800;margin-bottom:.5rem}
+  .result-body{font-size:.9rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
+  .result-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+  #restart-btn{font-size:.8rem;color:var(--muted);cursor:pointer;background:none;border:none;text-decoration:underline;margin-top:.75rem;display:block;width:100%;text-align:center}
+
+  /* RESULTS */
+  #results{background:var(--off-white)}
+  .results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+  .res-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1.35rem;text-align:center;transition:box-shadow var(--transition)}
+  .res-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .res-card .big{font-size:2rem;font-weight:800;color:var(--teal);line-height:1}
+  .res-card .sub{font-size:.8rem;color:var(--muted);margin-top:.3rem;line-height:1.45}
+  .results-note{margin-top:1.25rem;font-size:.78rem;color:var(--light-text);max-width:700px;line-height:1.55}
+  .results-note strong{color:var(--muted)}
+
+  /* HCP */
+  #hcp{background:var(--navy)}
+  #hcp .section-label{color:#8DE8D0}
+  #hcp .section-title{color:var(--white)}
+  #hcp .section-sub{color:rgba(255,255,255,.7)}
+  .hcp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+  .hcp-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);padding:1.5rem}
+  .hcp-card h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+  .hcp-card p{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:.9rem}
+  .hcp-card a.btn{font-size:.82rem;padding:.45rem .9rem}
+
+  /* RESOURCES */
+  #resources{background:var(--white)}
+  .res-links{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+  .res-link-card{border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1.35rem;transition:all var(--transition);text-decoration:none;display:flex;flex-direction:column;gap:.5rem}
+  .res-link-card:hover{border-color:var(--teal);box-shadow:var(--shadow);text-decoration:none;transform:translateY(-2px)}
+  .res-link-card .rlc-icon{font-size:1.5rem;margin-bottom:.2rem}
+  .res-link-card h4{font-size:.95rem;font-weight:700;color:var(--navy)}
+  .res-link-card p{font-size:.82rem;color:var(--muted);line-height:1.5;flex:1}
+  .res-link-card .rlc-arrow{font-size:.85rem;color:var(--teal);font-weight:600;margin-top:.25rem}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:rgba(255,255,255,.6);padding:3rem 1.5rem 2rem}
+  .footer-inner{max-width:1140px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:2.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-brand p{font-size:.83rem;line-height:1.65;margin-top:.8rem;color:rgba(255,255,255,.5);max-width:280px}
+  .footer-col h5{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.45);margin-bottom:.8rem}
+  .footer-col a{display:block;font-size:.84rem;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:.4rem;transition:color var(--transition)}
+  .footer-col a:hover{color:var(--white)}
+  .footer-bottom{padding-top:1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .footer-bottom p{font-size:.76rem;color:rgba(255,255,255,.35);line-height:1.65;max-width:700px}
+  .footer-isi{margin-top:.75rem;font-size:.73rem;color:rgba(255,255,255,.25);line-height:1.6}
+  .isi-expand-btn{background:none;border:none;color:rgba(255,255,255,.45);font-size:.78rem;cursor:pointer;text-decoration:underline;margin-bottom:.3rem}
+
+  /* SCROLL ANIMATIONS */
+  .fade-up{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero-inner,.about-grid,.mech-grid,.hcp-grid{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .trial-cards,.results-grid{grid-template-columns:1fr 1fr}
+    .res-links{grid-template-columns:1fr 1fr}
+    .footer-top{grid-template-columns:1fr 1fr}
+    nav{display:none}
+    .menu-toggle{display:flex;align-items:center;justify-content:center}
+    nav.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);padding:.75rem;gap:.25rem;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+  }
+  @media(max-width:600px){
+    .fact-cards,.trial-cards,.results-grid,.res-links{grid-template-columns:1fr}
+    .timeline-strip{flex-direction:column}
+    .tl-phase{border-right:none;border-bottom:1.5px solid var(--border)}
+    .tl-phase:last-child{border-bottom:none}
+    .footer-top{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header" role="banner">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="Q32 Bio Home">
+      <div class="logo-mark">Q32</div>
+      <div class="logo-text">
+        <span>Q32 Bio Inc.</span>
+        <span>Bempikibart</span>
+      </div>
+    </a>
+    <nav id="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="#about">About AA</a>
+      <a href="#mechanism">How It Works</a>
+      <a href="#trial">Clinical Trial</a>
+      <a href="#questionnaire">Am I Eligible?</a>
+      <a href="#results">Trial Results</a>
+      <a href="#hcp">For HCPs</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <a href="#questionnaire" class="btn btn-primary" style="flex-shrink:0">Check Eligibility</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> FDA Fast Track Designation Granted</div>
+      <h1 id="hero-heading">A new approach to treating <em>alopecia areata</em></h1>
+      <p class="lead">Bempikibart is an investigational therapy from Q32 Bio that targets the root immune drivers of hair loss — not just its effects.</p>
+      <div class="hero-ctas">
+        <a href="#trial" class="btn btn-primary">Learn About the Trial</a>
+        <a href="#questionnaire" class="btn btn-outline" style="color:#8DE8D0;border-color:rgba(141,232,208,.5)">See If You Qualify</a>
+      </div>
+      <p class="disclaimer-badge">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/></svg>
+        Bempikibart is investigational. Not yet approved by the FDA.
+      </p>
+    </div>
+    <div class="hero-stats" role="region" aria-label="Key trial statistics">
+      <div class="hstat">
+        <div class="val">Phase 2a</div>
+        <div class="lbl">SIGNAL-AA clinical trial actively enrolling</div>
+      </div>
+      <div class="hstat">
+        <div class="val">NCT<br>06018428</div>
+        <div class="lbl">ClinicalTrials.gov identifier</div>
+      </div>
+      <div class="hstat">
+        <div class="val">36 wks</div>
+        <div class="lbl">Total treatment period (Part B)</div>
+      </div>
+      <div class="hstat">
+        <div class="val">IL-7 + TSLP</div>
+        <div class="lbl">Dual immune pathway targets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT AA -->
+<section id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-label">Understanding Your Condition</div>
+    <h2 class="section-title" id="about-heading">What is alopecia areata?</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div>
+        <p class="section-sub">Alopecia areata (AA) is an autoimmune disease in which the immune system mistakenly attacks hair follicles, causing hair loss on the scalp, face, and body. It affects people of all ages, genders, and ethnicities.</p>
+        <p style="margin-top:1rem;font-size:.9rem;color:var(--muted);line-height:1.7">Unlike cosmetic hair loss, AA is driven by an overactive immune response. This means that simply treating the scalp is not enough — effective treatment must address the underlying immune dysregulation.</p>
+        <div class="severity-bar fade-up" style="margin-top:1.75rem">
+          <h4>Severity Spectrum (SALT Score)</h4>
+          <div class="sbar-track"></div>
+          <div class="sbar-labels">
+            <span>Mild (&lt;25)</span>
+            <span>Moderate (25–49)</span>
+            <span>Severe (50–74)</span>
+            <span>Very Severe (75–100)</span>
+          </div>
+          <p style="font-size:.78rem;color:var(--light-text);margin-top:.6rem">SALT = Severity of Alopecia Tool. The SIGNAL-AA trial focuses on patients with SALT scores of 50–100 (severe to very severe).</p>
+        </div>
+      </div>
+      <div class="fact-cards fade-up">
+        <div class="fact-card">
+          <div class="icon">🧬</div>
+          <h4>Autoimmune Origin</h4>
+          <p>T-cells mistakenly identify hair follicles as threats and launch an immune attack, disrupting normal growth cycles.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">👥</div>
+          <h4>Affects Millions</h4>
+          <p>AA affects approximately 2% of the global population — about 160 million people worldwide — across all demographics.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">🔄</div>
+          <h4>Unpredictable Course</h4>
+          <p>Hair may regrow and fall out repeatedly. Severe cases (alopecia totalis or universalis) can result in complete hair loss.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">💙</div>
+          <h4>Quality of Life Impact</h4>
+          <p>AA significantly impacts emotional wellbeing, self-image, and daily life — particularly in severe and very severe cases.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MECHANISM -->
+<section id="mechanism" aria-labelledby="mech-heading">
+  <div class="container">
+    <div class="section-label">Science Behind Bempikibart</div>
+    <h2 class="section-title" id="mech-heading">How does bempikibart work?</h2>
+    <div class="divider" style="background:linear-gradient(90deg,#8DE8D0,#6DBF4A)"></div>
+    <p class="section-sub" style="max-width:640px">Bempikibart takes a fundamentally different approach from existing treatments by targeting two key immune signaling molecules — IL-7 and TSLP — that drive the T-cell attack on hair follicles.</p>
+    <div class="mech-grid">
+      <div class="pathway-diagram fade-up" role="region" aria-label="Mechanism of action pathway">
+        <div class="path-step">
+          <div class="step-icon bad">⚠️</div>
+          <div>
+            <h4>IL-7 &amp; TSLP signals activate T-cells</h4>
+            <p>In alopecia areata, elevated IL-7 and TSLP activate and expand autoreactive T-cells that target hair follicles.</p>
+          </div>
+        </div>
+        <div class="path-arrow">↓ Without treatment ↓</div>
+        <div class="path-step">
+          <div class="step-icon bad">🎯</div>
+          <div>
+            <h4>T-cells attack hair follicles</h4>
+            <p>Activated T-cells accumulate around follicles, disrupting the immune privilege that protects healthy hair growth.</p>
+          </div>
+        </div>
+        <div class="path-arrow" style="color:rgba(141,232,208,.4)">↓ Bempikibart intervenes ↓</div>
+        <div class="path-step">
+          <div class="step-icon good">🛡️</div>
+          <div>
+            <h4>Bempikibart blocks IL-7Rα</h4>
+            <p>As a fully human anti-IL-7Rα antibody, bempikibart simultaneously blocks both IL-7 and TSLP signaling — rebalancing immune function rather than broadly suppressing it.</p>
+          </div>
+        </div>
+        <div class="path-arrow" style="color:rgba(141,232,208,.4)">↓</div>
+        <div class="path-step">
+          <div class="step-icon good">✨</div>
+          <div>
+            <h4>Immune homeostasis restored</h4>
+            <p>Reduced T-cell activation may allow hair follicle immune privilege to return, supporting hair regrowth that has persisted well beyond the active dosing period in some patients.</p>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <h3 style="color:var(--white);font-size:1rem;font-weight:700;margin-bottom:1rem">How is bempikibart different from JAK inhibitors?</h3>
+        <div class="vs-table" role="table" aria-label="Bempikibart vs JAK inhibitors comparison">
+          <div class="vs-row vs-header">
+            <span class="vs-cell topic"></span>
+            <span class="vs-cell jak">JAK Inhibitors</span>
+            <span class="vs-cell bemp">Bempikibart</span>
+          </div>
+          <div class="vs-row">
+            <span class="vs-cell topic">Mechanism</span>
+            <span class="vs-cell jak">Broad immune suppression (intracellular)</span>
+            <span class="vs-cell bemp">Targeted IL-7 + TSLP pathway blockade</span>
+          </div>
+          <div class="vs-row">
+            <span class="vs-cell topic">Administration</span>
+            <span class="vs-cell jak">Daily oral pill</span>
+            <span class="vs-cell bemp">Subcutaneous injection every 1–2 weeks</span>
+          </div>
+          <div class="vs-row">
+            <span class="vs-cell topic">After stopping</span>
+            <span class="vs-cell jak">Hair loss typically returns</span>
+            <span class="vs-cell bemp">Durable responses seen after dosing ends*</span>
+          </div>
+          <div class="vs-row">
+            <span class="vs-cell topic">Immune target</span>
+            <span class="vs-cell jak">Multiple cytokine pathways</span>
+            <span class="vs-cell bemp">IL-7 &amp; TSLP specifically</span>
+          </div>
+        </div>
+        <p style="font-size:.72rem;color:rgba(255,255,255,.35);margin-top:.75rem">*Based on Phase 2a Part A SIGNAL-AA data. Results from an ongoing trial — not yet approved for any use. Individual results may vary.</p>
+        <div style="margin-top:1.5rem;background:rgba(109,191,74,.1);border:1px solid rgba(109,191,74,.25);border-radius:var(--radius);padding:1rem">
+          <p style="font-size:.83rem;color:#A6E07F;font-weight:600;margin-bottom:.25rem">Potential for remittive effect</p>
+          <p style="font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.55">Multiple patients in the Part A trial showed continued and durable responses through week 55 — well beyond the 24-week treatment window. This suggests bempikibart may do more than suppress symptoms while being taken.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLINICAL TRIAL -->
+<section id="trial" aria-labelledby="trial-heading">
+  <div class="container">
+    <div class="section-label">SIGNAL-AA Study</div>
+    <h2 class="section-title" id="trial-heading">About the clinical trial</h2>
+    <div class="divider"></div>
+    <p class="section-sub">The SIGNAL-AA Phase 2a trial is actively studying bempikibart in adults with severe alopecia areata across multiple U.S. centers. Part B is currently enrolling.</p>
+    <div class="trial-cards fade-up">
+      <div class="trial-card">
+        <div class="tc-label">Study Design</div>
+        <h3>Open-Label, Multi-Center</h3>
+        <p>Part B is an open-label study enrolling approximately 20 evaluable adults with severe or very severe AA at multiple U.S. research sites.</p>
+      </div>
+      <div class="trial-card">
+        <div class="tc-label">Who Can Participate</div>
+        <h3>Ages 18–75 with Severe AA</h3>
+        <p>Adults diagnosed with severe alopecia areata (SALT score 50–100), between the ages of 18 and 75, at participating U.S. research sites.</p>
+      </div>
+      <div class="trial-card">
+        <div class="tc-label">What You Receive</div>
+        <h3>Investigational Bempikibart</h3>
+        <p>Subcutaneous injections of bempikibart at no cost to participants. All trial-related visits, labs, and evaluations are provided at no charge.</p>
+      </div>
+    </div>
+    <div class="fade-up" style="margin-top:1.75rem">
+      <h3 style="font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.75rem">Part B Treatment &amp; Follow-Up Timeline</h3>
+      <div class="timeline-strip" role="list" aria-label="Treatment timeline">
+        <div class="tl-phase" role="listitem">
+          <div class="ph-label">Loading Phase</div>
+          <div class="ph-weeks">Weeks 1–4</div>
+          <div class="ph-desc">200 mg weekly × 4 doses</div>
+        </div>
+        <div class="tl-phase active-phase" role="listitem">
+          <div class="ph-label">Maintenance Phase</div>
+          <div class="ph-weeks">Weeks 5–36</div>
+          <div class="ph-desc">200 mg every other week × 16 doses</div>
+        </div>
+        <div class="tl-phase" role="listitem">
+          <div class="ph-label">Follow-Up</div>
+          <div class="ph-weeks">Weeks 37–52</div>
+          <div class="ph-desc">Monitoring off treatment</div>
+        </div>
+        <div class="tl-phase" role="listitem">
+          <div class="ph-label">Total Study</div>
+          <div class="ph-weeks">~52 Weeks</div>
+          <div class="ph-desc">Approximately one year of participation</div>
+        </div>
+      </div>
+    </div>
+    <div class="eligibility-banner fade-up">
+      <div>
+        <h3>Ready to find out if you might qualify?</h3>
+        <p>Take our short questionnaire — it only takes about 2 minutes.</p>
+      </div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <a href="#questionnaire" class="btn" style="background:var(--lime);color:var(--navy);font-weight:700">Take the Questionnaire</a>
+        <a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank" rel="noopener" class="btn btn-outline" style="color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.3)">View on ClinicalTrials.gov ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONNAIRE -->
+<section id="questionnaire" aria-labelledby="quiz-heading">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:.5rem">
+      <div class="section-label" style="justify-content:center;display:block">Trial Eligibility Screener</div>
+      <h2 class="section-title" id="quiz-heading" style="margin:0 auto">Do I qualify for the SIGNAL-AA trial?</h2>
+      <div class="divider" style="margin:1rem auto"></div>
+      <p class="section-sub" style="margin:0 auto;text-align:center">This questionnaire gives you a general sense of whether you may meet key enrollment criteria. It is <strong>not</strong> a formal medical evaluation — a study coordinator will review your complete history.</p>
+    </div>
+    <div class="quiz-wrap" role="form" aria-label="Eligibility questionnaire">
+      <div class="q-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="q-progress-bar" id="q-bar" style="width:0%"></div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-step visible" data-q="1">
+        <div class="q-num">Question 1 of 6</div>
+        <div class="q-text">Have you been diagnosed with alopecia areata (AA) by a doctor or dermatologist?</div>
+        <div class="q-options">
+          <button class="q-opt" data-value="yes"><span class="radio-dot"></span>Yes, I have a formal diagnosis of alopecia areata</button>
+          <button class="q-opt" data-value="no"><span class="radio-dot"></span>No, I have not been diagnosed with alopecia areata</button>
+          <button class="q-opt" data-value="unsure"><span class="radio-dot"></span>I'm not sure / I haven't seen a doctor yet</button>
+        </div>
+        <div class="q-nav"><span></span><button class="btn btn-primary" id="q-next-1" disabled>Next →</button></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-step" data-q="2">
+        <div class="q-num">Question 2 of 6</div>
+        <div class="q-text">How much of your scalp (and/or body hair) is affected by hair loss right now?</div>
+        <div class="q-options">
+          <button class="q-opt" data-value="mild"><span class="radio-dot"></span>Less than half — a few patches, mostly covered</button>
+          <button class="q-opt" data-value="moderate"><span class="radio-dot"></span>About half — noticeable but not complete</button>
+          <button class="q-opt" data-value="severe"><span class="radio-dot"></span>More than half — extensive hair loss across scalp</button>
+          <button class="q-opt" data-value="total"><span class="radio-dot"></span>Complete or near-complete loss of scalp (or body) hair</button>
+        </div>
+        <div class="q-nav"><button class="btn btn-outline" id="q-back-2">← Back</button><button class="btn btn-primary" id="q-next-2" disabled>Next →</button></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-step" data-q="3">
+        <div class="q-num">Question 3 of 6</div>
+        <div class="q-text">How old are you?</div>
+        <div class="q-options">
+          <button class="q-opt" data-value="under18"><span class="radio-dot"></span>Under 18</button>
+          <button class="q-opt" data-value="18-75"><span class="radio-dot"></span>18 to 75 years old</button>
+          <button class="q-opt" data-value="over75"><span class="radio-dot"></span>Over 75</button>
+        </div>
+        <div class="q-nav"><button class="btn btn-outline" id="q-back-3">← Back</button><button class="btn btn-primary" id="q-next-3" disabled>Next →</button></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-step" data-q="4">
+        <div class="q-num">Question 4 of 6</div>
+        <div class="q-text">Are you currently pregnant, breastfeeding, or planning to become pregnant in the next year?</div>
+        <div class="q-options">
+          <button class="q-opt" data-value="yes"><span class="radio-dot"></span>Yes</button>
+          <button class="q-opt" data-value="no"><span class="radio-dot"></span>No</button>
+          <button class="q-opt" data-value="na"><span class="radio-dot"></span>Not applicable</button>
+        </div>
+        <div class="q-nav"><button class="btn btn-outline" id="q-back-4">← Back</button><button class="btn btn-primary" id="q-next-4" disabled>Next →</button></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-step" data-q="5">
+        <div class="q-num">Question 5 of 6</div>
+        <div class="q-text">Are you currently being treated with a biologic medication (such as a JAK inhibitor, dupilumab, or another immunotherapy)?</div>
+        <div class="q-options">
+          <button class="q-opt" data-value="yes"><span class="radio-dot"></span>Yes, I am currently on a biologic or immunotherapy</button>
+          <button class="q-opt" data-value="no"><span class="radio-dot"></span>No, I am not currently on a biologic</button>
+          <button class="q-opt" data-value="unsure"><span class="radio-dot"></span>I'm not sure about my current medications</button>
+        </div>
+        <div class="q-nav"><button class="btn btn-outline" id="q-back-5">← Back</button><button class="btn btn-primary" id="q-next-5" disabled>Next →</button></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-step" data-q="6">
+        <div class="q-num">Question 6 of 6</div>
+        <div class="q-text">Are you able to travel to a participating U.S. research site for regular study visits (approximately every 2 weeks during treatment)?</div>
+        <div class="q-options">
+          <button class="q-opt" data-value="yes"><span class="radio-dot"></span>Yes, I can commit to regular study visits</button>
+          <button class="q-opt" data-value="maybe"><span class="radio-dot"></span>Possibly — depends on site location</button>
+          <button class="q-opt" data-value="no"><span class="radio-dot"></span>No, travel to a study site would be very difficult</button>
+        </div>
+        <div class="q-nav"><button class="btn btn-outline" id="q-back-6">← Back</button><button class="btn btn-primary" id="q-next-6" disabled>See Results →</button></div>
+      </div>
+
+      <!-- RESULT -->
+      <div id="q-result" role="alert">
+        <div class="result-icon" id="result-icon">✅</div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-body" id="result-body"></div>
+        <div class="result-actions" id="result-actions"></div>
+        <button id="restart-btn">Start over</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:1rem;max-width:600px;margin-left:auto;margin-right:auto">This screener is for informational purposes only and does not constitute medical advice. Only a study physician can determine actual eligibility. Full inclusion/exclusion criteria are available at <a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank">ClinicalTrials.gov</a>.</p>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" aria-labelledby="results-heading">
+  <div class="container">
+    <div class="section-label">Phase 2a Data</div>
+    <h2 class="section-title" id="results-heading">What the clinical trial has shown so far</h2>
+    <div class="divider"></div>
+    <p class="section-sub">The following data is from the SIGNAL-AA Part A trial, presented at the 2025 American Academy of Dermatology Annual Meeting.</p>
+    <div class="results-grid fade-up">
+      <div class="res-card">
+        <div class="big">SALT-20</div>
+        <div class="sub">Meaningful proportion of patients achieved a SALT score ≤20 (near-complete regrowth) through week 36</div>
+      </div>
+      <div class="res-card">
+        <div class="big">Wk 55+</div>
+        <div class="sub">Durable, ongoing responses observed in multiple patients more than a year after enrollment — despite only 24 weeks of dosing</div>
+      </div>
+      <div class="res-card">
+        <div class="big">Well Tolerated</div>
+        <div class="sub">Bempikibart demonstrated a favorable safety profile in Phase 2a with no unexpected safety signals identified</div>
+      </div>
+      <div class="res-card">
+        <div class="big">IL-7 + TSLP</div>
+        <div class="sub">Potent inhibition of both target pathways confirmed through biomarker data, demonstrating desired target engagement</div>
+      </div>
+    </div>
+    <p class="results-note fade-up"><strong>Important:</strong> These results are from an early-stage clinical trial and may not predict results in all patients. Bempikibart is investigational and has not been approved by the FDA. Data from SIGNAL-AA Part B, currently enrolling, will inform plans for Phase 3 pivotal trials. Sources: Q32 Bio press releases; AAD 2025 Late-Breaker presentation.</p>
+    <div style="margin-top:1.5rem">
+      <a href="https://ir.q32bio.com/news-releases/news-release-details/q32-bio-presents-results-signal-aa-part-clinical-trial" target="_blank" rel="noopener" class="btn btn-outline">Read Full Data Press Release ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- HCP -->
+<section id="hcp" aria-labelledby="hcp-heading">
+  <div class="container">
+    <div class="section-label">Healthcare Professionals</div>
+    <h2 class="section-title" id="hcp-heading">Information for clinicians</h2>
+    <div class="divider" style="background:linear-gradient(90deg,#8DE8D0,#6DBF4A)"></div>
+    <p class="section-sub">Scientific and clinical resources for dermatologists, immunologists, and other HCPs interested in the bempikibart development program.</p>
+    <div class="hcp-grid fade-up">
+      <div class="hcp-card">
+        <h3>Mechanism &amp; Scientific Rationale</h3>
+        <p>Bempikibart is a fully human anti-IL-7Rα monoclonal antibody that simultaneously blocks IL-7 and TSLP signaling — two cytokine pathways central to the T-cell-mediated pathophysiology of alopecia areata. Phase 2a data demonstrates potent pharmacodynamic target engagement and emerging clinical efficacy.</p>
+        <a href="https://ir.q32bio.com" target="_blank" rel="noopener" class="btn btn-outline" style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25)">Q32 Bio Investor Relations ↗</a>
+      </div>
+      <div class="hcp-card">
+        <h3>Refer a Patient to SIGNAL-AA</h3>
+        <p>Part B of the SIGNAL-AA Phase 2a trial is actively enrolling adults aged 18–75 with severe or very severe alopecia areata (baseline SALT 50–100) across multiple U.S. sites. No placebo arm in Part B.</p>
+        <a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank" rel="noopener" class="btn btn-outline" style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25)">Trial Details on ClinicalTrials.gov ↗</a>
+      </div>
+      <div class="hcp-card">
+        <h3>Phase 2a AAD Late-Breaker Data</h3>
+        <p>Results from SIGNAL-AA Part A were presented at AAD 2025, demonstrating encouraging SALT score improvement, durable responses through week 55+, favorable safety profile, and potent IL-7/TSLP inhibition confirmed by biomarkers.</p>
+        <a href="https://www.prnewswire.com/news-releases/q32-bio-presents-results-from-signal-aa-part-a-clinical-trial-evaluating-bempikibart-in-patients-with-alopecia-areata-at-the-2025-american-academy-of-dermatology-meeting-302396270.html" target="_blank" rel="noopener" class="btn btn-outline" style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25)">View AAD Press Release ↗</a>
+      </div>
+      <div class="hcp-card">
+        <h3>FDA Fast Track Designation</h3>
+        <p>The FDA granted Fast Track designation to bempikibart for the treatment of alopecia areata, based on positive Phase 2a SIGNAL-AA Part A data in adults with severe to very severe AA (SALT 50–100). This designation facilitates more frequent FDA interaction and rolling review.</p>
+        <a href="https://www.dermatologyadvisor.com/news/bempikibart-gets-fast-track-status-for-alopecia-areata/" target="_blank" rel="noopener" class="btn btn-outline" style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25)">Read the Coverage ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" aria-labelledby="resources-heading">
+  <div class="container">
+    <div class="section-label">Patient Resources</div>
+    <h2 class="section-title" id="resources-heading">Helpful links &amp; support</h2>
+    <div class="divider"></div>
+    <div class="res-links fade-up">
+      <a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank" rel="noopener" class="res-link-card">
+        <div class="rlc-icon">🔬</div>
+        <h4>SIGNAL-AA on ClinicalTrials.gov</h4>
+        <p>Official U.S. federal database listing for the SIGNAL-AA trial — includes sites, eligibility criteria, and contact information.</p>
+        <div class="rlc-arrow">View trial listing ↗</div>
+      </a>
+      <a href="https://www.naaf.org" target="_blank" rel="noopener" class="res-link-card">
+        <div class="rlc-icon">🤝</div>
+        <h4>National Alopecia Areata Foundation</h4>
+        <p>The NAAF supports patients and families living with AA through education, community, and advocacy. Find local support and resources.</p>
+        <div class="rlc-arrow">Visit naaf.org ↗</div>
+      </a>
+      <a href="https://www.naaf.org/studies/adx-914-alopeciaareata/" target="_blank" rel="noopener" class="res-link-card">
+        <div class="rlc-icon">📋</div>
+        <h4>NAAF Trial Finder Listing</h4>
+        <p>The NAAF has independently listed the SIGNAL-AA trial in their patient-facing trial finder — read their plain-language description.</p>
+        <div class="rlc-arrow">Read the NAAF listing ↗</div>
+      </a>
+      <a href="https://ir.q32bio.com" target="_blank" rel="noopener" class="res-link-card">
+        <div class="rlc-icon">📰</div>
+        <h4>Q32 Bio News &amp; Updates</h4>
+        <p>Stay informed with the latest press releases and pipeline updates from Q32 Bio, including SIGNAL-AA trial progress and data readouts.</p>
+        <div class="rlc-arrow">Visit Q32 Bio IR ↗</div>
+      </a>
+      <a href="#questionnaire" class="res-link-card">
+        <div class="rlc-icon">✅</div>
+        <h4>Check Your Eligibility</h4>
+        <p>Take our short 6-question screener to see if you may meet the key criteria for the SIGNAL-AA trial. Results in under 2 minutes.</p>
+        <div class="rlc-arrow">Start questionnaire →</div>
+      </a>
+      <a href="https://www.q32bio.com" target="_blank" rel="noopener" class="res-link-card">
+        <div class="rlc-icon">🏢</div>
+        <h4>About Q32 Bio</h4>
+        <p>Q32 Bio is a clinical-stage biotech company developing biologic therapeutics designed to restore immune homeostasis in autoimmune diseases.</p>
+        <div class="rlc-arrow">Visit q32bio.com ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:.75rem">
+          <div class="logo-mark" style="background:rgba(255,255,255,.1)">Q32</div>
+          <div class="logo-text">
+            <span style="color:rgba(255,255,255,.4)">Q32 Bio Inc.</span>
+            <span style="color:var(--white)">Bempikibart</span>
+          </div>
+        </div>
+        <p>Q32 Bio is a clinical-stage biotechnology company focused on developing biologic therapeutics to restore immune homeostasis. Bempikibart is investigational and not yet approved by the FDA.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <a href="#about">About Alopecia Areata</a>
+        <a href="#mechanism">How Bempikibart Works</a>
+        <a href="#trial">SIGNAL-AA Trial</a>
+        <a href="#questionnaire">Eligibility Screener</a>
+        <a href="#results">Trial Results</a>
+        <a href="#hcp">For Healthcare Professionals</a>
+      </div>
+      <div class="footer-col">
+        <h5>External Links</h5>
+        <a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank" rel="noopener">ClinicalTrials.gov (NCT06018428)</a>
+        <a href="https://www.q32bio.com" target="_blank" rel="noopener">Q32 Bio Inc.</a>
+        <a href="https://ir.q32bio.com" target="_blank" rel="noopener">Q32 Bio Investor Relations</a>
+        <a href="https://www.naaf.org" target="_blank" rel="noopener">NAAF (naaf.org)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <p>© 2025 Q32 Bio Inc. All rights reserved. This website is for informational purposes only and does not constitute medical advice. Bempikibart is an investigational drug and is not approved by the U.S. Food and Drug Administration or any other regulatory agency for any use. The SIGNAL-AA clinical trial (NCT06018428) is ongoing; results are preliminary and may change. Consult your physician before making any medical decisions.</p>
+        <p class="footer-isi" style="margin-top:.5rem">The eligibility screener on this site is not a substitute for evaluation by a qualified healthcare professional. Actual trial eligibility requires formal screening by study site personnel. For medical emergencies, call 911 or go to the nearest emergency room.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── MOBILE NAV ──
+const toggle = document.getElementById('menu-toggle');
+const nav = document.getElementById('main-nav');
+toggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+// ── ACTIVE NAV ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => obs.observe(s));
+
+// ── SCROLL ANIMATIONS ──
+const fadeEls = document.querySelectorAll('.fade-up');
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+fadeEls.forEach(el => fadeObs.observe(el));
+
+// ── QUESTIONNAIRE ──
+const steps = document.querySelectorAll('.q-step');
+const bar = document.getElementById('q-bar');
+const qResult = document.getElementById('q-result');
+let answers = {};
+let cur = 1;
+
+function showStep(n) {
+  steps.forEach(s => s.classList.toggle('visible', +s.dataset.q === n));
+  qResult.style.display = 'none';
+  const pct = Math.round(((n - 1) / 6) * 100);
+  bar.style.width = pct + '%';
+  bar.parentElement.setAttribute('aria-valuenow', pct);
+  cur = n;
+}
+
+function showResult() {
+  steps.forEach(s => s.classList.remove('visible'));
+  bar.style.width = '100%';
+  bar.parentElement.setAttribute('aria-valuenow', 100);
+  qResult.style.display = 'block';
+
+  const icon = document.getElementById('result-icon');
+  const title = document.getElementById('result-title');
+  const body = document.getElementById('result-body');
+  const actions = document.getElementById('result-actions');
+
+  const a = answers;
+  let score = 'maybe';
+
+  if (a[1] === 'no') { score = 'no_dx'; }
+  else if (a[3] === 'under18' || a[3] === 'over75') { score = 'age'; }
+  else if (a[4] === 'yes') { score = 'pregnant'; }
+  else if (a[2] === 'mild') { score = 'mild'; }
+  else if ((a[2] === 'severe' || a[2] === 'total') && a[3] === '18-75' && a[4] !== 'yes' && a[6] !== 'no') { score = 'likely'; }
+  else if (a[6] === 'no') { score = 'travel'; }
+
+  const results = {
+    likely: {
+      icon: '✅',
+      title: 'You may be a strong candidate',
+      body: 'Based on your responses, you appear to meet several key criteria for the SIGNAL-AA trial — including age range, AA severity, and availability. We strongly encourage you to contact a study site to learn more. A study coordinator will review your complete medical history.',
+      btns: `<a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank" class="btn btn-primary">Find a Study Site ↗</a><a href="#resources" class="btn btn-outline">More Resources</a>`
+    },
+    maybe: {
+      icon: '🟡',
+      title: 'You may be eligible — speak to a study site',
+      body: 'Some of your responses suggest you may qualify, but a full review is needed. We recommend contacting a study coordinator at a SIGNAL-AA site who can evaluate your complete history against all inclusion and exclusion criteria.',
+      btns: `<a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank" class="btn btn-primary">View Study Sites ↗</a><a href="https://www.naaf.org" target="_blank" class="btn btn-outline">NAAF Support ↗</a>`
+    },
+    no_dx: {
+      icon: '🔵',
+      title: 'See a dermatologist first',
+      body: 'The SIGNAL-AA trial requires a confirmed diagnosis of alopecia areata. If you are experiencing hair loss, we recommend seeing a board-certified dermatologist. They can evaluate your condition and discuss options, including clinical trials.',
+      btns: `<a href="https://www.naaf.org" target="_blank" class="btn btn-primary">Find Support at NAAF ↗</a>`
+    },
+    age: {
+      icon: '🔵',
+      title: 'This trial may not be the right fit right now',
+      body: 'The SIGNAL-AA Part B trial currently enrolls adults between 18 and 75 years of age. If you fall outside this range, you may not be eligible for this specific trial. We encourage you to visit ClinicalTrials.gov to find other studies.',
+      btns: `<a href="https://clinicaltrials.gov/search?cond=Alopecia+Areata" target="_blank" class="btn btn-primary">Search Other AA Trials ↗</a>`
+    },
+    pregnant: {
+      icon: '🔵',
+      title: 'This trial may not be right for you at this time',
+      body: 'Most clinical trials for investigational medications exclude individuals who are pregnant or breastfeeding due to unknown safety risks. Please discuss your condition and treatment options with your OB-GYN or dermatologist.',
+      btns: `<a href="https://www.naaf.org" target="_blank" class="btn btn-primary">NAAF Resources ↗</a>`
+    },
+    mild: {
+      icon: '🔵',
+      title: 'Your severity may be below the trial threshold',
+      body: 'SIGNAL-AA currently focuses on adults with severe to very severe AA (SALT score 50–100 — more than 50% hair loss). If your hair loss is mild or moderate, you may not meet the severity threshold. A dermatologist can formally assess your SALT score.',
+      btns: `<a href="https://clinicaltrials.gov/search?cond=Alopecia+Areata" target="_blank" class="btn btn-primary">Find Other AA Trials ↗</a><a href="https://www.naaf.org" target="_blank" class="btn btn-outline">NAAF ↗</a>`
+    },
+    travel: {
+      icon: '🟡',
+      title: 'Travel logistics may be a barrier — ask the site',
+      body: 'Regular study visits are required for participation. However, site locations vary — it is worth contacting the ClinicalTrials.gov study team to see if a site is accessible to you. Some sites may offer accommodations support.',
+      btns: `<a href="https://clinicaltrials.gov/study/NCT06018428" target="_blank" class="btn btn-primary">Check Site Locations ↗</a>`
+    }
+  };
+
+  const r = results[score];
+  icon.textContent = r.icon;
+  title.textContent = r.title;
+  title.style.color = score === 'likely' ? 'var(--teal)' : score === 'maybe' || score === 'travel' ? '#B07D00' : 'var(--navy)';
+  body.innerHTML = r.body;
+  actions.innerHTML = r.btns;
+}
+
+// Wire up options
+document.querySelectorAll('.q-step').forEach(step => {
+  const q = +step.dataset.q;
+  const opts = step.querySelectorAll('.q-opt');
+  const nextBtn = step.querySelector(`#q-next-${q}`);
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      answers[q] = opt.dataset.value;
+      if (nextBtn) nextBtn.disabled = false;
+    });
+  });
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (q < 6) showStep(q + 1);
+      else showResult();
+    });
+  }
+  const backBtn = step.querySelector(`#q-back-${q}`);
+  if (backBtn) backBtn.addEventListener('click', () => showStep(q - 1));
+});
+
+document.getElementById('restart-btn').addEventListener('click', () => {
+  answers = {};
+  document.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.btn[id^="q-next"]').forEach(b => b.disabled = true);
+  showStep(1);
+  bar.style.width = '0%';
+});
+</script>
+</body>
+</html>
